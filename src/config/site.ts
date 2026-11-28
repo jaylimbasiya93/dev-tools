@@ -4,7 +4,7 @@ export const SITE = {
   ...BRAND,
   defaultTitle: `${BRAND.name} — ${BRAND.tagline}`,
   defaultDescription:
-    'Premium browser-based developer tools for formatting, encoding, converting, API testing, CSS generation, and more. 70+ free utilities — no signup required.',
+    'Fast, private, browser-based developer tools for web, mobile, AI and design work. Everything runs locally in your browser.',
   locale: 'en_US',
   language: 'en',
 } as const;
@@ -12,20 +12,23 @@ export const SITE = {
 export const NAV_LINKS = [
   { label: 'Tools', href: '/tools' },
   { label: 'Categories', href: '/categories' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Changelog', href: '/changelog' },
+  { label: 'Pipelines', href: '/pipelines' },
+  { label: 'Guides', href: '/guides' },
+  { label: 'Settings', href: '/settings' },
 ] as const;
 
 export const FOOTER_LINKS = {
   product: [
     { label: 'All Tools', href: '/tools' },
     { label: 'Categories', href: '/categories' },
+    { label: 'Pipelines', href: '/pipelines' },
+    { label: 'Guides', href: '/guides' },
     { label: 'Changelog', href: '/changelog' },
   ],
   company: [
     { label: 'About', href: '/about' },
-    { label: 'Contact', href: '/contact' },
-    { label: 'Blog', href: '/blog' },
+    { label: 'Request a tool', href: '/contact' },
+    { label: 'Settings', href: '/settings' },
   ],
   legal: [
     { label: 'Privacy Policy', href: '/privacy' },

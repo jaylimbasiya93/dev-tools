@@ -1,33 +1,35 @@
+'use client';
+
 import { create } from 'zustand';
 
-export type ToastType = 'success' | 'error' | 'info';
+export type ToastKind = 'success' | 'error' | 'info';
 
-export interface Toast {
+export interface ToastItem {
   id: string;
+  kind: ToastKind;
   message: string;
-  type: ToastType;
 }
 
 interface ToastState {
-  toasts: Toast[];
-  add: (message: string, type?: ToastType) => void;
-  remove: (id: string) => void;
+  toasts: ToastItem[];
+  push: (kind: ToastKind, message: string) => void;
+  dismiss: (id: string) => void;
 }
 
 export const useToastStore = create<ToastState>((set) => ({
   toasts: [],
-  add: (message, type = 'info') => {
-    const id = crypto.randomUUID();
-    set((s) => ({ toasts: [...s.toasts, { id, message, type }] }));
+  push: (kind, message) => {
+    const id = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    set((s) => ({ toasts: [...s.toasts.slice(-3), { id, kind, message }] }));
     setTimeout(() => {
       set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) }));
-    }, 4000);
+    }, 2800);
   },
-  remove: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
+  dismiss: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
 }));
 
 export const toast = {
-  success: (m: string) => useToastStore.getState().add(m, 'success'),
-  error: (m: string) => useToastStore.getState().add(m, 'error'),
-  info: (m: string) => useToastStore.getState().add(m, 'info'),
+  success: (message: string) => useToastStore.getState().push('success', message),
+  error: (message: string) => useToastStore.getState().push('error', message),
+  info: (message: string) => useToastStore.getState().push('info', message),
 };

@@ -1,35 +1,38 @@
-import { AnimatePresence, motion } from 'framer-motion';
+'use client';
+
+import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 import { useToastStore } from '@/stores/toastStore';
-import { cn } from '@/lib/utils';
 
 export function ToastContainer() {
-  const { toasts, remove } = useToastStore();
+  const { toasts, dismiss } = useToastStore();
+  if (!toasts.length) return null;
 
   return (
     <div
-      className="fixed bottom-20 right-4 z-[60] flex flex-col gap-2 max-w-sm xl:bottom-4"
       aria-live="polite"
+      aria-atomic="true"
+      className="fixed bottom-4 right-4 z-[70] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] sm:w-auto pointer-events-none"
     >
-      <AnimatePresence>
-        {toasts.map((t) => (
-          <motion.div
-            key={t.id}
-            initial={{ opacity: 0, y: 16, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, x: 40 }}
-            className={cn(
-              'glass rounded-xl px-4 py-3 text-sm shadow-lg flex items-center justify-between gap-3',
-              t.type === 'success' && 'border-mint/30',
-              t.type === 'error' && 'border-coral/30',
-            )}
+      {toasts.map((t) => (
+        <div
+          key={t.id}
+          role="status"
+          className="pointer-events-auto flex items-center gap-2.5 rounded-md border border-[var(--border-default)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs text-foreground shadow-lg"
+        >
+          {t.kind === 'success' && <CheckCircle2 className="w-4 h-4 text-[var(--success)] shrink-0" aria-hidden />}
+          {t.kind === 'error' && <AlertCircle className="w-4 h-4 text-[var(--danger)] shrink-0" aria-hidden />}
+          {t.kind === 'info' && <Info className="w-4 h-4 text-[var(--info)] shrink-0" aria-hidden />}
+          <span className="flex-1 font-medium">{t.message}</span>
+          <button
+            type="button"
+            onClick={() => dismiss(t.id)}
+            className="text-muted hover:text-foreground p-0.5 cursor-pointer"
+            aria-label="Dismiss notification"
           >
-            <span>{t.message}</span>
-            <button type="button" onClick={() => remove(t.id)} className="text-muted hover:text-foreground" aria-label="Dismiss">
-              ×
-            </button>
-          </motion.div>
-        ))}
-      </AnimatePresence>
+            <X className="w-3.5 h-3.5" aria-hidden />
+          </button>
+        </div>
+      ))}
     </div>
   );
 }

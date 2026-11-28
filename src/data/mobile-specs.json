@@ -1,0 +1,53 @@
+{
+  "lastUpdated": "2026-11-28",
+  "android": {
+    "sourceUrl": "https://developer.android.com/develop/ui/views/launch/icon_design_adaptive",
+    "adaptiveCanvasDp": 108,
+    "adaptiveSafeZoneDp": 66,
+    "adaptiveVisibleMaskDp": 72,
+    "densities": [
+      { "bucket": "mdpi", "scale": 1, "legacyPx": 48, "adaptivePx": 108, "notificationPx": 24 },
+      { "bucket": "hdpi", "scale": 1.5, "legacyPx": 72, "adaptivePx": 162, "notificationPx": 36 },
+      { "bucket": "xhdpi", "scale": 2, "legacyPx": 96, "adaptivePx": 216, "notificationPx": 48 },
+      { "bucket": "xxhdpi", "scale": 3, "legacyPx": 144, "adaptivePx": 324, "notificationPx": 72 },
+      { "bucket": "xxxhdpi", "scale": 4, "legacyPx": 192, "adaptivePx": 432, "notificationPx": 96 }
+    ],
+    "playStoreIconPx": 512,
+    "playStoreFeatureGraphic": "1024x500",
+    "apiLevels": [
+      { "api": 35, "version": "Android 15", "codename": "Vanilla Ice Cream", "year": 2024 },
+      { "api": 34, "version": "Android 14", "codename": "Upside Down Cake", "year": 2023 },
+      { "api": 33, "version": "Android 13", "codename": "Tiramisu", "year": 2022 },
+      { "api": 32, "version": "Android 12L", "codename": "Sv2", "year": 2022 },
+      { "api": 31, "version": "Android 12", "codename": "Snow Cone", "year": 2021 },
+      { "api": 30, "version": "Android 11", "codename": "Red Velvet Cake", "year": 2020 },
+      { "api": 29, "version": "Android 10", "codename": "Q", "year": 2019 },
+      { "api": 28, "version": "Android 9", "codename": "Pie", "year": 2018 },
+      { "api": 26, "version": "Android 8.0", "codename": "Oreo", "year": 2017 },
+      { "api": 24, "version": "Android 7.0", "codename": "Nougat", "year": 2016 }
+    ]
+  },
+  "ios": {
+    "sourceUrl": "https://developer.apple.com/design/human-interface-guidelines/app-icons",
+    "singleSizeMarketingPx": 1024,
+    "legacySizes": [
+      { "idiom": "iphone", "size": "20x20", "scales": ["2x", "3x"] },
+      { "idiom": "iphone", "size": "29x29", "scales": ["2x", "3x"] },
+      { "idiom": "iphone", "size": "40x40", "scales": ["2x", "3x"] },
+      { "idiom": "iphone", "size": "60x60", "scales": ["2x", "3x"] },
+      { "idiom": "ipad", "size": "20x20", "scales": ["1x", "2x"] },
+      { "idiom": "ipad", "size": "29x29", "scales": ["1x", "2x"] },
+      { "idiom": "ipad", "size": "40x40", "scales": ["1x", "2x"] },
+      { "idiom": "ipad", "size": "76x76", "scales": ["1x", "2x"] },
+      { "idiom": "ipad", "size": "83.5x83.5", "scales": ["2x"] },
+      { "idiom": "ios-marketing", "size": "1024x1024", "scales": ["1x"] }
+    ],
+    "devices": [
+      { "name": "iPhone 16 Pro Max", "pt": "440x956", "scale": 3, "px": "1320x2868", "safeTop": 62, "safeBottom": 34 },
+      { "name": "iPhone 16 Pro", "pt": "402x874", "scale": 3, "px": "1206x2622", "safeTop": 62, "safeBottom": 34 },
+      { "name": "iPhone 16 / 15", "pt": "393x852", "scale": 3, "px": "1179x2556", "safeTop": 59, "safeBottom": 34 },
+      { "name": "iPhone SE (3rd gen)", "pt": "375x667", "scale": 2, "px": "750x1334", "safeTop": 20, "safeBottom": 0 },
+      { "name": "iPad Pro 13-inch (M4)", "pt": "1032x1376", "scale": 2, "px": "2064x2752", "safeTop": 24, "safeBottom": 20 }
+    ]
+  }
+}
