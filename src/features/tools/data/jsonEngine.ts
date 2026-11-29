@@ -190,7 +190,7 @@ function protectLargeIntegers(raw: string): { safeRaw: string; tokens: Map<strin
           try {
             const bi = BigInt(numStr);
             if (bi > BigInt(Number.MAX_SAFE_INTEGER) || bi < BigInt(Number.MIN_SAFE_INTEGER)) {
-              const marker = `__VELOMINT_BIGINT_${idx++}__`;
+              const marker = `__NEXATOOLS_BIGINT_${idx++}__`;
               tokens.set(`"${marker}"`, numStr);
               out += `"${marker}"`;
               i += numStr.length;

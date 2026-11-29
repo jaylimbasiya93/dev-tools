@@ -44,7 +44,7 @@ export default function SettingsPage() {
       },
       presets,
     };
-    downloadText(JSON.stringify(bundle, null, 2), 'velomint-backup.json', 'application/json');
+    downloadText(JSON.stringify(bundle, null, 2), 'nexatools-backup.json', 'application/json');
   };
 
   const handleImportAll = async (e: React.ChangeEvent<HTMLInputElement>) => {

@@ -113,6 +113,6 @@ export const useToolStore = create<ToolState>()(
           sensitiveHistoryOptIn: {},
         }),
     }),
-    { name: 'velomint-tools-v2' },
+    { name: 'nexatools-tools-v1' },
   ),
 );

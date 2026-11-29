@@ -93,7 +93,7 @@ export const useSettingsStore = create<SettingsState>()(
       },
     }),
     {
-      name: 'velomint-settings',
+      name: 'nexatools-settings',
       onRehydrateStorage: () => (state) => {
         if (state) {
           state.resolvedTheme = applyDomSettings(state);

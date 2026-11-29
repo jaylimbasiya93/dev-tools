@@ -9,7 +9,7 @@ export interface HistoryEntry {
   label?: string;
 }
 
-const DB_NAME = 'velomint-db';
+const DB_NAME = 'nexatools-db';
 const DB_VERSION = 1;
 const STORE_NAME = 'tool_history';
 const MAX_PER_TOOL = 50;

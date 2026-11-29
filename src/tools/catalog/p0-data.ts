@@ -54,7 +54,7 @@ export const P0_DATA_TOOLS: ToolIndexEntry[] = [
       {
         id: 'broken-json',
         label: 'Broken JSON (for Auto-fix)',
-        input: "{\n  // trailing commas & single quotes\n  'service': 'velomint',\n  'enabled': True,\n  'bigId': 9007199254740993,\n  'tags': ['web', 'json',],\n}",
+        input: "{\n  // trailing commas & single quotes\n  'service': 'nexatools',\n  'enabled': True,\n  'bigId': 9007199254740993,\n  'tags': ['web', 'json',],\n}",
       },
     ],
     related: ['json-to-typescript', 'json-to-yaml', 'json-diff', 'json-to-csv', 'yaml-tool'],
@@ -90,7 +90,7 @@ export const P0_DATA_TOOLS: ToolIndexEntry[] = [
         'Web Worker execution for multi-megabyte files',
       ],
       example: {
-        input: '{"name": "velomint", "port": 3000,}',
+        input: '{"name": "nexatools", "port": 3000,}',
         output: 'Line 1, Col 35: Trailing comma is not allowed in strict JSON.',
         explanation: 'Strict JSON rejects trailing commas; Auto-fix removes the comma and formats the output.',
       },
@@ -102,8 +102,8 @@ export const P0_DATA_TOOLS: ToolIndexEntry[] = [
       ],
     }),
     samples: [
-      { id: 'valid', label: 'Valid Config', input: '{\n  "name": "velomint",\n  "version": "2.0.0",\n  "private": true\n}' },
-      { id: 'invalid', label: 'Invalid Syntax', input: '{\n  "name": "velomint",\n  "port": 3000,\n}' },
+      { id: 'valid', label: 'Valid Config', input: '{\n  "name": "nexatools",\n  "version": "2.0.0",\n  "private": true\n}' },
+      { id: 'invalid', label: 'Invalid Syntax', input: '{\n  "name": "nexatools",\n  "port": 3000,\n}' },
     ],
     related: ['json-formatter', 'json-minifier', 'json-schema-builder', 'json-diff'],
   },
@@ -250,7 +250,7 @@ export const P0_DATA_TOOLS: ToolIndexEntry[] = [
       ],
     }),
     samples: [
-      { id: 'k8s-json', label: 'Service Config JSON', input: '{"apiVersion":"apps/v1","kind":"Deployment","metadata":{"name":"velomint-web"},"spec":{"replicas":2}}' },
+      { id: 'k8s-json', label: 'Service Config JSON', input: '{"apiVersion":"apps/v1","kind":"Deployment","metadata":{"name":"nexatools-web"},"spec":{"replicas":2}}' },
     ],
     related: ['yaml-to-json', 'json-formatter', 'json-to-csv', 'json-to-xml'],
   },
@@ -283,8 +283,8 @@ export const P0_DATA_TOOLS: ToolIndexEntry[] = [
         'Swap button to convert JSON back to YAML',
       ],
       example: {
-        input: 'name: velomint\nports:\n  - 80\n  - 443',
-        output: '{\n  "name": "velomint",\n  "ports": [\n    80,\n    443\n  ]\n}',
+        input: 'name: nexatools\nports:\n  - 80\n  - 443',
+        output: '{\n  "name": "nexatools",\n  "ports": [\n    80,\n    443\n  ]\n}',
         explanation: 'YAML sequences and mappings become standard JSON arrays and objects.',
       },
       faq: [
@@ -472,7 +472,7 @@ export const P0_DATA_TOOLS: ToolIndexEntry[] = [
         { q: 'Can it handle RSS or Atom feeds?', a: 'Yes, repeated elements like <item> automatically become JSON arrays.' },
       ],
     }),
-    samples: [{ id: 'xml', label: 'Sample XML', input: '<?xml version="1.0"?>\n<catalog>\n  <book id="bk101">\n    <title>Velomint Guide</title>\n    <price>0</price>\n  </book>\n</catalog>' }],
+    samples: [{ id: 'xml', label: 'Sample XML', input: '<?xml version="1.0"?>\n<catalog>\n  <book id="bk101">\n    <title>NexaTools Guide</title>\n    <price>0</price>\n  </book>\n</catalog>' }],
     related: ['json-to-xml', 'json-formatter', 'json-to-typescript'],
   },
   {

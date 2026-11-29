@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { TOOLS_META, getToolMeta } from '@/tools/registry-meta';
 import { getCategory } from '@/tools/categories';
+import { BRAND } from '@/config/brand';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
@@ -45,14 +46,14 @@ export default async function ToolOpenGraphImage({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '24px',
-                fontWeight: 700,
+                fontSize: '26px',
+                fontWeight: 800,
                 color: '#2ee6a6',
               }}
             >
-              V
+              N
             </div>
-            <span style={{ fontSize: '28px', fontWeight: 700 }}>Velomint</span>
+            <span style={{ fontSize: '28px', fontWeight: 700 }}>{BRAND.name}</span>
           </div>
           {cat && (
             <span
@@ -91,7 +92,7 @@ export default async function ToolOpenGraphImage({
           }}
         >
           <span>Free · Private · In your browser</span>
-          <span style={{ color: '#8b9bb8' }}>velomint</span>
+          <span style={{ color: '#8b9bb8' }}>{BRAND.domain}</span>
         </div>
       </div>
     ),

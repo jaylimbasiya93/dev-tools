@@ -26,7 +26,7 @@ export interface LlmModelSpec {
 }
 
 const MODELS = llmModelsData.models as LlmModelSpec[];
-const PRICE_OVERRIDES_KEY = 'velomint:llm-price-overrides';
+const PRICE_OVERRIDES_KEY = 'nexatools:llm-price-overrides';
 
 const TOKEN_COLORS = [
   'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
@@ -65,7 +65,6 @@ export function TokenCounterTool({ toolId, slug }: ToolComponentProps) {
   useEffect(() => {
     let cancelled = false;
     if (!model.exactTokenizer) {
-      setExactResult(null);
       return;
     }
     (async () => {
@@ -86,8 +85,9 @@ export function TokenCounterTool({ toolId, slug }: ToolComponentProps) {
     };
   }, [text, model.exactTokenizer, model.tokenizer]);
 
-  const rawTokens = model.exactTokenizer && exactResult
-    ? exactResult.count
+  const activeExactResult = model.exactTokenizer ? exactResult : null;
+  const rawTokens = activeExactResult
+    ? activeExactResult.count
     : estimateNonOpenAiTokens(text, model.tokenizer);
   const totalTokens = rawTokens + chatMessagesOverhead * 4;
   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
@@ -104,7 +104,7 @@ export function TokenCounterTool({ toolId, slug }: ToolComponentProps) {
       onOptionsReset={resetOptions}
       input={text}
       onInputChange={setText}
-      output={exactResult ? JSON.stringify(exactResult.ids) : String(totalTokens)}
+      output={activeExactResult ? JSON.stringify(activeExactResult.ids) : String(totalTokens)}
       stats={computeTextStats(text, null, true)}
       inputPane={
         <div className="space-y-3 text-xs">
@@ -136,11 +136,11 @@ export function TokenCounterTool({ toolId, slug }: ToolComponentProps) {
             />
           </FileDrop>
 
-          {exactResult && exactResult.segments.length > 0 && (
+          {activeExactResult && activeExactResult.segments.length > 0 && (
             <div className="surface-card p-3 space-y-1.5">
-              <p className="font-semibold text-foreground">Token Boundaries (first {exactResult.segments.length})</p>
+              <p className="font-semibold text-foreground">Token Boundaries (first {activeExactResult.segments.length})</p>
               <div className="flex flex-wrap gap-1 font-mono text-[11px] max-h-40 overflow-auto">
-                {exactResult.segments.map((seg, i) => (
+                {activeExactResult.segments.map((seg, i) => (
                   <span key={i} className={`px-1 py-0.5 rounded border whitespace-pre ${TOKEN_COLORS[i % TOKEN_COLORS.length]}`}>
                     {seg.replace(/\n/g, '↵')}
                   </span>

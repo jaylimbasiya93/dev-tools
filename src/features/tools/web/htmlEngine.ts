@@ -244,14 +244,14 @@ export function minifyHtmlSafe(html: string, removeComments = true): string {
   const preserved: string[] = [];
   let work = html.replace(/<(pre|code|textarea|script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, (m) => {
     const idx = preserved.push(m) - 1;
-    return `__VELOMINT_HTML_PRESERVE_${idx}__`;
+    return `__NEXATOOLS_HTML_PRESERVE_${idx}__`;
   });
   if (removeComments) {
     work = work.replace(/<!--(?!\[if)[\s\S]*?-->/g, '');
   }
   work = work.replace(/\s+/g, ' ').replace(/>\s+</g, '><').trim();
   preserved.forEach((orig, idx) => {
-    work = work.replace(`__VELOMINT_HTML_PRESERVE_${idx}__`, orig);
+    work = work.replace(`__NEXATOOLS_HTML_PRESERVE_${idx}__`, orig);
   });
   return work;
 }

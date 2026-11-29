@@ -21,7 +21,7 @@ describe('Security, Encoding, Design, AI & Smart Paste', () => {
   });
 
   it('round-trips UTF-8 across Base64, Base64URL, Base32, Base58, Hex, Binary, and HTML entities', () => {
-    const sample = 'Velomint 🚀';
+    const sample = 'NexaTools 🚀';
     for (const fmt of ['base64', 'base64url', 'base32', 'base58', 'hex', 'binary', 'url', 'html'] as const) {
       const enc = encodeDecodeTransform(sample, fmt, 'encode');
       const dec = encodeDecodeTransform(enc.output, fmt, 'decode');

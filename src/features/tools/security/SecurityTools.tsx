@@ -95,7 +95,7 @@ export function UuidGeneratorTool({ toolId, slug }: ToolComponentProps) {
   const [noHyphens, setNoHyphens] = useState(false);
   const [braces, setBraces] = useState(false);
   const [outFormat, setOutFormat] = useState<'lines' | 'json' | 'sql'>('lines');
-  const [nsName, setNsName] = useState('https://velomint.vercel.app');
+  const [nsName, setNsName] = useState('https://nexatools.site');
   const [nanoidSize, setNanoidSize] = useState(21);
   const [seedTick, setSeedTick] = useState(0);
   const [inspectInput, setInspectInput] = useState(meta?.samples[0]?.input ?? '0193748a-4e20-7b12-9c34-8a1f2e4b0101');
@@ -316,7 +316,7 @@ function formatHexDigest(hex: string, format: 'hex-lower' | 'hex-upper' | 'base6
 
 export function HashGeneratorTool({ toolId, slug }: ToolComponentProps) {
   const meta = getToolMeta(slug);
-  const { initialInput } = useInitialToolInput(slug, meta?.samples[0]?.input ?? 'Velomint runs locally.');
+  const { initialInput } = useInitialToolInput(slug, meta?.samples[0]?.input ?? 'NexaTools runs locally.');
   const [input, setInput] = useState(initialInput);
   const [algo, setAlgo] = useState<(typeof HASH_ALGOS)[number]>('SHA-256');
   const [hmacKey, setHmacKey] = useState('');
@@ -334,11 +334,19 @@ export function HashGeneratorTool({ toolId, slug }: ToolComponentProps) {
       if (hmacKey) {
         const keyBytes = new TextEncoder().encode(hmacKey);
         const hw = await import('hash-wasm');
-        let h = '';
-        if (algo === 'SHA-256') h = await hw.hmac(hw.createSHA256(), keyBytes).then((inst) => { inst.update(bytes); return inst.digest('hex'); });
-        else if (algo === 'SHA-512') h = await hw.hmac(hw.createSHA512(), keyBytes).then((inst) => { inst.update(bytes); return inst.digest('hex'); });
-        else if (algo === 'MD5') h = await hw.hmac(hw.createMD5(), keyBytes).then((inst) => { inst.update(bytes); return inst.digest('hex'); });
-        else h = await computeDigestBytes(algo, bytes);
+        let h: string;
+        if (algo === 'SHA-256') {
+          const inst = await hw.createHMAC(hw.createSHA256(), keyBytes);
+          h = inst.init().update(bytes).digest('hex');
+        } else if (algo === 'SHA-512') {
+          const inst = await hw.createHMAC(hw.createSHA512(), keyBytes);
+          h = inst.init().update(bytes).digest('hex');
+        } else if (algo === 'MD5') {
+          const inst = await hw.createHMAC(hw.createMD5(), keyBytes);
+          h = inst.init().update(bytes).digest('hex');
+        } else {
+          h = await computeDigestBytes(algo, bytes);
+        }
         if (!cancelled) setDigest(formatHexDigest(h, outFmt));
       } else {
         const hex = await computeDigestBytes(algo, bytes);
@@ -623,7 +631,7 @@ export function PasswordGeneratorTool({ toolId, slug }: ToolComponentProps) {
               <div className="surface-card p-3 space-y-1">
                 <div className="flex justify-between">
                   <span className="font-semibold">zxcvbn-ts Score: {strength.score}/4</span>
-                  <span className="font-mono text-accent">{strength.crackTimesDisplay.offlineSlowHashing1e4PerSecond}</span>
+                  <span className="font-mono text-accent">{strength.crackTimes.offlineSlowHashingXPerSecond.display}</span>
                 </div>
                 <p className="text-[11px] text-muted">
                   Generated strictly in browser memory with rejection-sampled crypto.getRandomValues().

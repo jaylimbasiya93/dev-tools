@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { TOOLS_META } from '@/tools/registry-meta';
+import { TOOLS_META, TOOLS_NAV } from '@/tools/registry-meta';
 import { CATEGORIES, PLATFORMS } from '@/tools/categories';
 import { CategoryIcon } from '@/components/ui/CategoryIcon';
 import {
@@ -13,7 +13,7 @@ import { faqPageSchema, organizationSchema, websiteSchema } from '@/features/seo
 
 const HOME_FAQS = [
   {
-    q: 'Is Velomint free?',
+    q: 'Is NexaTools free?',
     a: 'Yes. All tools are free to use without an account.',
   },
   {
@@ -22,11 +22,11 @@ const HOME_FAQS = [
   },
   {
     q: 'Does it work offline?',
-    a: 'Yes. Install Velomint as an app and use the local tools without a connection. Network tools need internet.',
+    a: 'Yes. Install NexaTools as an app and use the local tools without a connection. Network tools need internet.',
   },
   {
     q: 'Are the token counts for Claude and Gemini exact?',
-    a: 'OpenAI counts use the matching tokenizer. For other providers Velomint shows a clearly labelled estimate.',
+    a: 'OpenAI counts use the matching tokenizer. For other providers NexaTools shows a clearly labelled estimate.',
   },
   {
     q: 'Can I save my settings and presets?',
@@ -58,14 +58,14 @@ const WHY_CARDS = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Velomint — Ship sharper. Build faster.',
+  title: 'NexaTools — Ship sharper. Build faster.',
   description: `${TOOLS_META.length}+ fast, private tools for web, mobile, AI and design work. Everything runs in your browser, so your code, tokens and data never leave your device.`,
   alternates: { canonical: '/' },
 };
 
 export default function HomePage() {
-  const popular = TOOLS_META.filter((t) => t.popular).slice(0, 8);
-  const newTools = TOOLS_META.filter((t) => t.isNew).slice(0, 4);
+  const popular = TOOLS_NAV.filter((t) => t.popular).slice(0, 8);
+  const newTools = TOOLS_NAV.filter((t) => t.isNew).slice(0, 4);
   const heroChips = CATEGORIES.slice(0, 6);
 
   const schemas = [organizationSchema(), websiteSchema(), faqPageSchema(HOME_FAQS)];
@@ -91,7 +91,7 @@ export default function HomePage() {
           </p>
         </div>
 
-        <HomeSmartSearch tools={TOOLS_META} />
+        <HomeSmartSearch tools={TOOLS_NAV} />
 
         <div className="flex flex-wrap items-center gap-2">
           {heroChips.map((cat) => (
@@ -113,7 +113,7 @@ export default function HomePage() {
         <HomeLiveMiniPreviews />
       </section>
 
-      <HomePersonalSections tools={TOOLS_META} />
+      <HomePersonalSections tools={TOOLS_NAV} />
 
       {/* Popular tools */}
       <section className="space-y-4">
@@ -190,9 +190,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Why Velomint */}
+      {/* Why NexaTools */}
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold text-foreground">Why Velomint</h2>
+        <h2 className="text-lg font-semibold text-foreground">Why NexaTools</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {WHY_CARDS.map((card) => (
             <div key={card.title} className="surface-card p-4 space-y-1.5">

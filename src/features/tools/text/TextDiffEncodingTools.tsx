@@ -187,7 +187,7 @@ export function encodeDecodeTransform(
 
 export function Base64HubTool({ toolId, slug }: ToolComponentProps) {
   const meta = getToolMeta(slug);
-  const { initialInput } = useInitialToolInput(slug, meta?.samples[0]?.input ?? 'Velomint — Ship sharper. 🚀');
+  const { initialInput } = useInitialToolInput(slug, meta?.samples[0]?.input ?? 'NexaTools — Ship sharper. 🚀');
   const [input, setInput] = useState(initialInput);
   const [fmt, setFmt] = useState<EncodingFmt>('base64');
   const [dir, setDir] = useState<'encode' | 'decode'>('encode');

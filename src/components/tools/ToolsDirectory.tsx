@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { Search, Star } from 'lucide-react';
-import type { ToolIndexEntry } from '@/tools/types';
+import type { ToolNavEntry } from '@/tools/types';
 import { CATEGORIES } from '@/tools/categories';
 import { ToolSummaryCard } from '@/components/home/HomeInteractive';
 import { useToolStore } from '@/stores/toolStore';
@@ -12,7 +12,7 @@ export function ToolsDirectory({
   initialQuery = '',
   initialFav = false,
 }: {
-  tools: ToolIndexEntry[];
+  tools: ToolNavEntry[];
   initialQuery?: string;
   initialFav?: boolean;
 }) {

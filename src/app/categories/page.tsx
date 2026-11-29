@@ -6,7 +6,7 @@ import { CategoryIcon } from '@/components/ui/CategoryIcon';
 
 export const metadata: Metadata = {
   title: 'Tool Categories',
-  description: 'Explore Velomint developer utilities organized by domain: Data, Web, API, Security, Text, Android, iOS, Cross-Platform, AI, Design and DevOps.',
+  description: 'Explore NexaTools developer utilities organized by domain: Data, Web, API, Security, Text, Android, iOS, Cross-Platform, AI, Design and DevOps.',
   alternates: { canonical: '/categories' },
 };
 

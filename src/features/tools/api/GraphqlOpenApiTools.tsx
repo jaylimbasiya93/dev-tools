@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import yaml from 'yaml';
 import type { ToolComponentProps } from '@/tools/types';
 import { getToolMeta } from '@/tools/registry-meta';
@@ -23,26 +23,31 @@ export function GraphqlTool({ toolId, slug }: ToolComponentProps) {
   const [error, setError] = useState('');
   const { options, setOptions, resetOptions } = usePersistentOptions(toolId, {});
 
-  const formatQuery = useCallback(async (q: string) => {
-    try {
-      const [prettier, graphqlPlugin] = await Promise.all([
-        import('prettier/standalone'),
-        import('prettier/plugins/graphql'),
-      ]);
-      const out = await prettier.format(q, {
-        parser: 'graphql',
-        plugins: [graphqlPlugin.default] as unknown as import('prettier').Plugin[],
-      });
-      setFormatted(out);
-      setError('');
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Invalid GraphQL');
-    }
-  }, []);
-
   useEffect(() => {
-    if (mode === 'format') void formatQuery(query);
-  }, [query, mode, formatQuery]);
+    if (mode !== 'format') return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const [prettier, graphqlPlugin] = await Promise.all([
+          import('prettier/standalone'),
+          import('prettier/plugins/graphql'),
+        ]);
+        const out = await prettier.format(query, {
+          parser: 'graphql',
+          plugins: [graphqlPlugin.default] as unknown as import('prettier').Plugin[],
+        });
+        if (!cancelled) {
+          setFormatted(out);
+          setError('');
+        }
+      } catch (e) {
+        if (!cancelled) setError(e instanceof Error ? e.message : 'Invalid GraphQL');
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [query, mode]);
 
   const payloadOut = useMemo(() => {
     try {
@@ -144,7 +149,9 @@ export function OpenApiViewerTool({ toolId, slug }: ToolComponentProps) {
       const baseUrl = obj?.servers?.[0]?.url ?? 'https://api.example.com';
       const paths = obj?.paths ?? {};
       const endpoints: { method: string; path: string; summary: string; curl: string }[] = [];
-      for (const [p, methods] of Object.entries<Record<string, any>>(paths)) {
+      for (const [p, methods] of Object.entries(
+        paths as Record<string, Record<string, { summary?: string; operationId?: string }>>,
+      )) {
         if (!methods || typeof methods !== 'object') continue;
         for (const [m, op] of Object.entries(methods)) {
           if (!['get', 'post', 'put', 'patch', 'delete'].includes(m.toLowerCase())) continue;

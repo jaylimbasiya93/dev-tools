@@ -17,12 +17,20 @@ import {
   Menu,
   X,
 } from 'lucide-react';
-import type { PlatformId, ToolIndexEntry } from '@/tools/types';
+import dynamic from 'next/dynamic';
+import type { PlatformId, ToolNavEntry } from '@/tools/types';
 import { CATEGORIES, PLATFORMS } from '@/tools/categories';
 import { CategoryIcon } from '@/components/ui/CategoryIcon';
-import { CommandPalette } from './CommandPalette';
-import { ShortcutsModal } from './ShortcutsModal';
 import { ToastContainer } from '@/components/ui/ToastContainer';
+
+const CommandPalette = dynamic(
+  () => import('./CommandPalette').then((m) => m.CommandPalette),
+  { ssr: false },
+);
+const ShortcutsModal = dynamic(
+  () => import('./ShortcutsModal').then((m) => m.ShortcutsModal),
+  { ssr: false },
+);
 import { applyDomSettings, useSettingsStore } from '@/stores/settingsStore';
 import { useToolStore } from '@/stores/toolStore';
 import { BRAND } from '@/config/brand';
@@ -31,7 +39,7 @@ import { cn } from '@/lib/utils';
 
 interface AppShellProps {
   children: ReactNode;
-  tools: ToolIndexEntry[];
+  tools: ToolNavEntry[];
 }
 
 export function AppShell({ children, tools }: AppShellProps) {
@@ -96,12 +104,12 @@ export function AppShell({ children, tools }: AppShellProps) {
   }, []);
 
   const favoriteTools = useMemo(
-    () => favorites.map((slug) => tools.find((t) => t.slug === slug)).filter(Boolean) as ToolIndexEntry[],
+    () => favorites.map((slug) => tools.find((t) => t.slug === slug)).filter(Boolean) as ToolNavEntry[],
     [favorites, tools],
   );
 
   const recentTools = useMemo(
-    () => recent.slice(0, 6).map((slug) => tools.find((t) => t.slug === slug)).filter(Boolean) as ToolIndexEntry[],
+    () => recent.slice(0, 6).map((slug) => tools.find((t) => t.slug === slug)).filter(Boolean) as ToolNavEntry[],
     [recent, tools],
   );
 
@@ -281,8 +289,9 @@ export function AppShell({ children, tools }: AppShellProps) {
             <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--surface-2)] border border-[var(--border-default)]">
                 <svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden>
-                  <path d="M8 22L16 6L24 22" stroke="currentColor" className="text-accent" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                  <circle cx="16" cy="6" r="2.2" fill="currentColor" className="text-accent" />
+                  <path d="M8 24V8L24 24V8" stroke="currentColor" className="text-accent" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="8" cy="8" r="2.2" fill="currentColor" className="text-accent" />
+                  <circle cx="24" cy="24" r="2.2" fill="currentColor" className="text-accent" />
                 </svg>
               </span>
               <span className="tracking-tight text-sm sm:text-base">{BRAND.name}</span>
@@ -496,8 +505,12 @@ export function AppShell({ children, tools }: AppShellProps) {
         </div>
       </footer>
 
-      <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} tools={tools} />
-      <ShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
+      {commandOpen && (
+        <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} tools={tools} />
+      )}
+      {shortcutsOpen && (
+        <ShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
+      )}
       <ToastContainer />
     </div>
   );

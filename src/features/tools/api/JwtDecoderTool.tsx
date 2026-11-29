@@ -37,21 +37,20 @@ export default function JwtDecoderTool({ toolId, slug }: ToolComponentProps) {
 
   // Sign tab state
   const [signPayload, setSignPayload] = useState(
-    JSON.stringify({ sub: 'user_123', name: 'Ada', iat: Math.floor(Date.now() / 1000), exp: Math.floor(Date.now() / 1000) + 3600 }, null, 2),
+    JSON.stringify({ sub: 'user_123', name: 'Ada', iat: 1732800000, exp: 1893456000 }, null, 2),
   );
   const [signAlg, setSignAlg] = useState<'HS256' | 'HS384' | 'HS512'>('HS256');
-  const [signSecret, setSignSecret] = useState('velomint-local-test-secret-32-chars!');
+  const [signSecret, setSignSecret] = useState('nexatools-local-test-secret-32-chars!');
   const [signedToken, setSignedToken] = useState('');
 
   const { options, setOptions, resetOptions } = usePersistentOptions(toolId, {});
 
   const decoded = useMemo(() => decodeJwtToken(token), [token]);
 
+  const canVerify = Boolean(secretOrKey.trim() && token.trim() && !decoded.error);
+
   useEffect(() => {
-    if (!secretOrKey.trim() || !token.trim() || decoded.error) {
-      setVerifyState(null);
-      return;
-    }
+    if (!canVerify) return;
     let cancelled = false;
     void verifyJwtSignature(token, secretOrKey, secretFormat).then((res) => {
       if (!cancelled) setVerifyState(res);
@@ -59,7 +58,9 @@ export default function JwtDecoderTool({ toolId, slug }: ToolComponentProps) {
     return () => {
       cancelled = true;
     };
-  }, [token, secretOrKey, secretFormat, decoded.error]);
+  }, [canVerify, token, secretOrKey, secretFormat]);
+
+  const activeVerifyState = canVerify ? verifyState : null;
 
   const handleSign = async () => {
     const res = await signLocalJwt({ payloadJson: signPayload, alg: signAlg, secret: signSecret });
@@ -151,10 +152,10 @@ export default function JwtDecoderTool({ toolId, slug }: ToolComponentProps) {
                   placeholder="Paste HMAC secret (HS*) or PEM / JWK public key (RS*/ES*/PS*/EdDSA)..."
                   className="input-field font-mono text-xs"
                 />
-                {verifyState && (
-                  <p className={`flex items-center gap-1.5 font-medium ${verifyState.verified ? 'text-[var(--success)]' : 'text-[var(--danger)]'}`}>
-                    {verifyState.verified ? <ShieldCheck className="w-4 h-4 shrink-0" /> : <ShieldAlert className="w-4 h-4 shrink-0" />}
-                    <span>{verifyState.message}</span>
+                {activeVerifyState && (
+                  <p className={`flex items-center gap-1.5 font-medium ${activeVerifyState.verified ? 'text-[var(--success)]' : 'text-[var(--danger)]'}`}>
+                    {activeVerifyState.verified ? <ShieldCheck className="w-4 h-4 shrink-0" /> : <ShieldAlert className="w-4 h-4 shrink-0" />}
+                    <span>{activeVerifyState.message}</span>
                   </p>
                 )}
               </div>

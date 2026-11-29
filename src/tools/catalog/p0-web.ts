@@ -48,7 +48,7 @@ export const P0_WEB_TOOLS: ToolIndexEntry[] = [
       {
         id: 'card',
         label: 'Landing Section',
-        input: '<section class="hero"><h1>Velomint</h1><p>Fast browser tools for <strong>developers</strong>.</p><img src="/preview.png" alt="Workspace preview"></section>',
+        input: '<section class="hero"><h1>NexaTools</h1><p>Fast browser tools for <strong>developers</strong>.</p><img src="/preview.png" alt="Workspace preview"></section>',
       },
       {
         id: 'a11y-issues',
@@ -324,7 +324,7 @@ export const P0_WEB_TOOLS: ToolIndexEntry[] = [
         { q: 'Can I copy Tailwind arbitrary gradient classes?', a: 'Yes, Tailwind export generates ready-to-use `bg-[...]` utility classes.' },
       ],
     }),
-    samples: [{ id: 'mint-navy', label: 'Velomint Accent', input: '135deg' }],
+    samples: [{ id: 'mint-navy', label: 'NexaTools Accent', input: '135deg' }],
     related: ['color-converter', 'box-shadow-generator', 'border-radius-generator', 'css-formatter'],
   },
   {
@@ -604,7 +604,7 @@ export const P0_WEB_TOOLS: ToolIndexEntry[] = [
         explanation: 'Strips comments and rounds redundant decimals while preserving the viewBox.',
       },
       faq: [
-        { q: 'Will SVGO remove my viewBox attribute?', a: 'No. By default Velomint keeps `viewBox` enabled so icons stay scalable; you can toggle it in Options.' },
+        { q: 'Will SVGO remove my viewBox attribute?', a: 'No. By default NexaTools keeps `viewBox` enabled so icons stay scalable; you can toggle it in Options.' },
         { q: 'Is the SVG preview safe from XSS?', a: 'Yes. All SVG previews are sanitized with DOMPurify before rendering.' },
         { q: 'Can I convert the optimized SVG straight into a React component?', a: 'Yes, choose React JSX/TSX in the export format selector.' },
         { q: 'Are my brand SVGs uploaded anywhere?', a: 'No, SVGO runs strictly in your browser.' },
@@ -649,8 +649,8 @@ export const P0_WEB_TOOLS: ToolIndexEntry[] = [
         'Export standalone styled HTML or trigger print-stylesheet PDF',
       ],
       example: {
-        input: '# Velomint\n\n- [x] Runs locally\n- [x] **Sanitized** preview',
-        output: '<h1>Velomint</h1>\n<ul>\n  <li><input checked disabled type="checkbox"> Runs locally</li>\n  <li><input checked disabled type="checkbox"> <strong>Sanitized</strong> preview</li>\n</ul>',
+        input: '# NexaTools\n\n- [x] Runs locally\n- [x] **Sanitized** preview',
+        output: '<h1>NexaTools</h1>\n<ul>\n  <li><input checked disabled type="checkbox"> Runs locally</li>\n  <li><input checked disabled type="checkbox"> <strong>Sanitized</strong> preview</li>\n</ul>',
         explanation: 'Renders GFM task lists and inline formatting into clean sanitized HTML.',
       },
       faq: [

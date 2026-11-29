@@ -1,7 +1,8 @@
 'use client';
 
-import { lazy, Suspense, useEffect, useMemo } from 'react';
-import { getToolLoader } from '@/tools/registry';
+import { lazy, Suspense, useEffect, type ComponentType, type LazyExoticComponent } from 'react';
+import { getAllToolLoaders } from '@/tools/registry';
+import type { ToolComponentProps } from '@/tools/types';
 import { ToolWorkspaceSkeleton } from '@/components/ui/Skeleton';
 import { useToolStore } from '@/stores/toolStore';
 
@@ -11,6 +12,10 @@ interface ToolMountProps {
   initialMode?: string;
 }
 
+const LAZY_TOOL_COMPONENTS: Record<string, LazyExoticComponent<ComponentType<ToolComponentProps>>> = Object.fromEntries(
+  Object.entries(getAllToolLoaders()).map(([slugKey, loader]) => [slugKey, lazy(loader)]),
+);
+
 export function ToolMount({ toolId, slug, initialMode }: ToolMountProps) {
   const recordUsage = useToolStore((s) => s.recordUsage);
 
@@ -18,11 +23,7 @@ export function ToolMount({ toolId, slug, initialMode }: ToolMountProps) {
     recordUsage(slug);
   }, [recordUsage, slug]);
 
-  const LazyTool = useMemo(() => {
-    const loader = getToolLoader(slug);
-    if (!loader) return null;
-    return lazy(loader);
-  }, [slug]);
+  const LazyTool = LAZY_TOOL_COMPONENTS[slug];
 
   if (!LazyTool) {
     return (

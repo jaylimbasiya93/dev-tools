@@ -16,7 +16,7 @@ export function usePersistentOptions<T extends Record<string, unknown>>(
   toolId: string,
   defaults: T,
 ) {
-  const storageKey = `velomint:opts:${toolId}`;
+  const storageKey = `nexatools:opts:${toolId}`;
   const [options, setOptionsState] = useState<T>(() => {
     if (typeof window === 'undefined') return defaults;
     try {
@@ -83,18 +83,25 @@ export function useToolHistory(toolId: string, sensitive = false) {
 
   const refresh = useCallback(async () => {
     if (!enabled) {
-      setEntries([]);
       return;
     }
-    setLoading(true);
     const items = await getToolHistory(toolId);
     setEntries(items);
-    setLoading(false);
   }, [enabled, toolId]);
 
   useEffect(() => {
-    void refresh();
-  }, [refresh]);
+    if (!enabled) return;
+    let cancelled = false;
+    void getToolHistory(toolId).then((items) => {
+      if (!cancelled) {
+        setEntries(items);
+        setLoading(false);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [enabled, toolId]);
 
   const recordRun = useCallback(
     async (input: string, outputPreview: string, options?: Record<string, unknown>, label?: string) => {
@@ -126,7 +133,7 @@ export function useToolHistory(toolId: string, sensitive = false) {
   }, [refresh, toolId]);
 
   return {
-    entries,
+    entries: enabled ? entries : [],
     loading,
     enabled,
     sensitive,

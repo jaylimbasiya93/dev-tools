@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { parse as parseColor, formatHex, formatRgb, formatHsl, oklch, oklab, converter, wcagContrast } from 'culori';
+import { parse as parseColor, formatHex, formatRgb, formatHsl, oklch, converter, wcagContrast } from 'culori';
 import { APCAcontrast, sRGBtoY } from 'apca-w3';
 import { zipSync } from 'fflate';
 import { ArrowLeftRight, Download, Pipette } from 'lucide-react';
@@ -20,11 +20,11 @@ const toHwb = converter('hwb');
 const toP3 = converter('p3');
 const toRgb = converter('rgb');
 
-function to255(c: { r: number; g: number; b: number }): [number, number, number] {
+function to255(c: { r?: number; g?: number; b?: number } | undefined): [number, number, number] {
   return [
-    Math.round(Math.min(1, Math.max(0, c.r)) * 255),
-    Math.round(Math.min(1, Math.max(0, c.g)) * 255),
-    Math.round(Math.min(1, Math.max(0, c.b)) * 255),
+    Math.round(Math.min(1, Math.max(0, c?.r ?? 0)) * 255),
+    Math.round(Math.min(1, Math.max(0, c?.g ?? 0)) * 255),
+    Math.round(Math.min(1, Math.max(0, c?.b ?? 0)) * 255),
   ];
 }
 
@@ -32,11 +32,12 @@ export function convertColorFormats(raw: string) {
   const parsed = parseColor(raw.trim());
   if (!parsed) return null;
   const rgb = toRgb(parsed);
+  if (!rgb) return null;
   const hex = formatHex(rgb) ?? '#000000';
-  const oklchVal = toOklch(parsed);
-  const oklabVal = toOklab(parsed);
-  const hwbVal = toHwb(parsed);
-  const p3Val = toP3(parsed);
+  const oklchVal = toOklch(parsed) ?? { mode: 'oklch', l: 0, c: 0, h: 0 };
+  const oklabVal = toOklab(parsed) ?? { mode: 'oklab', l: 0, a: 0, b: 0 };
+  const hwbVal = toHwb(parsed) ?? { mode: 'hwb', h: 0, w: 0, b: 0 };
+  const p3Val = toP3(parsed) ?? { mode: 'p3', r: 0, g: 0, b: 0 };
   const [r, g, b] = to255(rgb);
 
   // CMYK
@@ -73,7 +74,7 @@ function generateScale50To950(hex: string) {
   ];
   return steps.map(([step, l]) => {
     const col = oklch({ mode: 'oklch', l, c: Math.min(base.c ?? 0.1, l > 0.9 ? 0.04 : base.c ?? 0.12), h: base.h ?? 0 });
-    return { step, hex: formatHex(col) ?? hex };
+    return { step, hex: (col ? formatHex(col) : undefined) ?? hex };
   });
 }
 
@@ -114,10 +115,11 @@ export function ColorConverterTool({ toolId, slug, initialMode }: ToolComponentP
     const bgCol = parseColor(bg);
     if (!fgCol || !bgCol) return;
     const ok = toOklch(fgCol);
+    if (!ok) return;
     for (let step = 0; step <= 100; step++) {
       for (const l of [Math.max(0.05, (ok.l ?? 0.5) - step * 0.01), Math.min(0.98, (ok.l ?? 0.5) + step * 0.01)]) {
         const candidate = oklch({ mode: 'oklch', l, c: ok.c ?? 0.05, h: ok.h ?? 0 });
-        if (wcagContrast(candidate, bgCol) >= 4.5) {
+        if (candidate && wcagContrast(candidate, bgCol) >= 4.5) {
           setFg(formatHex(candidate) ?? fg);
           return;
         }
@@ -290,7 +292,7 @@ export function ColorConverterTool({ toolId, slug, initialMode }: ToolComponentP
 export function QrCodeGeneratorTool({ toolId, slug }: ToolComponentProps) {
   const meta = getToolMeta(slug);
   const [tpl, setTpl] = useState<'url' | 'wifi' | 'vcard'>('url');
-  const [text, setText] = useState('https://velomint.vercel.app');
+  const [text, setText] = useState('https://nexatools.site');
   const [wifiSsid, setWifiSsid] = useState('StudioNet');
   const [wifiPass, setWifiPass] = useState('secret123');
   const [wifiSec, setWifiSec] = useState<'WPA' | 'WEP' | 'nopass'>('WPA');
@@ -396,10 +398,10 @@ export function QrCodeGeneratorTool({ toolId, slug }: ToolComponentProps) {
         <div className="flex flex-col items-center justify-center gap-4 p-4 rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--surface-0)]">
           <div ref={qrHostRef} className="rounded-lg overflow-hidden bg-white p-2" />
           <div className="flex gap-2">
-            <button type="button" onClick={() => void qrInstanceRef.current?.download({ name: 'velomint-qr', extension: 'png' })} className="btn-primary text-xs">
+            <button type="button" onClick={() => void qrInstanceRef.current?.download({ name: 'nexatools-qr', extension: 'png' })} className="btn-primary text-xs">
               <Download className="w-3.5 h-3.5" /> Download PNG
             </button>
-            <button type="button" onClick={() => void qrInstanceRef.current?.download({ name: 'velomint-qr', extension: 'svg' })} className="btn-secondary text-xs">
+            <button type="button" onClick={() => void qrInstanceRef.current?.download({ name: 'nexatools-qr', extension: 'svg' })} className="btn-secondary text-xs">
               <Download className="w-3.5 h-3.5" /> Download SVG
             </button>
           </div>

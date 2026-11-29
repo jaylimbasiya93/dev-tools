@@ -6,7 +6,7 @@ import { CATEGORIES } from '@/tools/categories';
 export function GET() {
   const siteUrl = getSiteUrl();
   const lines = [
-    '# Velomint',
+    '# NexaTools',
     '',
     '> Free, private, browser-based developer tools for web, mobile, AI and design work.',
     '> All local tools execute in client-side JavaScript/WebAssembly; network tools are clearly marked.',

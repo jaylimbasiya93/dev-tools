@@ -130,7 +130,8 @@ export default function PipelinesPage() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const hash = window.location.hash;
-    if (hash.startsWith('#r=')) {
+    if (!hash.startsWith('#r=')) return;
+    const id = window.setTimeout(() => {
       try {
         const decoded = JSON.parse(decompressFromEncodedURIComponent(hash.slice(3)) || '{}') as {
           steps?: StepId[];
@@ -141,7 +142,8 @@ export default function PipelinesPage() {
       } catch {
         /* ignore invalid hash */
       }
-    }
+    }, 0);
+    return () => window.clearTimeout(id);
   }, []);
 
   const execution = useMemo(() => {

@@ -31,7 +31,7 @@ export const P0_DESIGN_AI_TEXT_TOOLS: ToolIndexEntry[] = [
         'Runs locally in your browser',
       ],
       example: {
-        input: 'Hello, Velomint! 🚀',
+        input: 'Hello, NexaTools! 🚀',
         output: 'SGVsbG8sIFZlbG9taW50ISDwn5qA',
         explanation: 'UTF-8 encodes multi-byte emoji accurately before Base64 conversion.',
       },
@@ -43,7 +43,7 @@ export const P0_DESIGN_AI_TEXT_TOOLS: ToolIndexEntry[] = [
       ],
     }),
     samples: [
-      { id: 'utf8', label: 'UTF-8 Text', input: 'Velomint — Ship sharper. 🚀' },
+      { id: 'utf8', label: 'UTF-8 Text', input: 'NexaTools — Ship sharper. 🚀' },
       { id: 'b64', label: 'Encoded Base64', input: 'VmVsb21pbnQg4oCUIFNoaXAgc2hhcnBlci4=' },
     ],
     related: ['jwt-decoder', 'hash-generator', 'url-tool', 'image-compressor'],
@@ -138,7 +138,7 @@ export const P0_DESIGN_AI_TEXT_TOOLS: ToolIndexEntry[] = [
         { q: 'Are my design tokens uploaded?', a: 'No, all color calculations run locally in your browser.' },
       ],
     }),
-    samples: [{ id: 'mint', label: 'Velomint Mint', input: '#2ee6a6' }],
+    samples: [{ id: 'mint', label: 'NexaTools Mint', input: '#2ee6a6' }],
     related: ['gradient-generator', 'color-contrast-checker', 'box-shadow-generator'],
   },
   {
@@ -181,7 +181,7 @@ export const P0_DESIGN_AI_TEXT_TOOLS: ToolIndexEntry[] = [
         { q: 'Do generated QR codes expire?', a: 'No. They encode your payload directly with no tracking redirects.' },
       ],
     }),
-    samples: [{ id: 'url', label: 'Velomint URL', input: 'https://velomint.vercel.app' }],
+    samples: [{ id: 'url', label: 'NexaTools URL', input: 'https://nexatools.site' }],
     related: ['url-tool', 'image-compressor', 'color-converter'],
   },
   {
@@ -220,7 +220,7 @@ export const P0_DESIGN_AI_TEXT_TOOLS: ToolIndexEntry[] = [
       faq: [
         { q: 'Are my photos uploaded to a compression server?', a: 'No. Decoding, resizing, and encoding run strictly in your browser.' },
         { q: 'Does re-encoding strip GPS and camera EXIF data?', a: 'Yes. Canvas re-encoding drops embedded EXIF tags.' },
-        { q: 'Why does AVIF fall back in some browsers?', a: 'Browser `canvas.toBlob("image/avif")` support varies; Velomint detects support and notifies you if WebP should be used instead.' },
+        { q: 'Why does AVIF fall back in some browsers?', a: 'Browser `canvas.toBlob("image/avif")` support varies; NexaTools detects support and notifies you if WebP should be used instead.' },
         { q: 'Can I process multiple images at once?', a: 'Yes, drop multiple files and click Download ZIP.' },
       ],
     }),

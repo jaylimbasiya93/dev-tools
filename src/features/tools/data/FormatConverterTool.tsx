@@ -63,7 +63,7 @@ export default function FormatConverterTool({ toolId, slug, initialMode }: ToolC
   const dirs = inferDirections(initialMode);
   const { initialInput } = useInitialToolInput(
     slug,
-    meta?.samples[0]?.input ?? '{"service":"velomint","ports":[3000]}',
+    meta?.samples[0]?.input ?? '{"service":"nexatools","ports":[3000]}',
   );
   const [input, setInput] = useState(initialInput);
 
@@ -83,10 +83,13 @@ export default function FormatConverterTool({ toolId, slug, initialMode }: ToolC
   );
 
   const { options, setOptions, resetOptions } = usePersistentOptions(toolId, defaults);
-  const normalizedOpts: FormatConverterOptions = {
-    ...options,
-    indent: Number(options.indent) === 4 ? 4 : 2,
-  };
+  const normalizedOpts = useMemo<FormatConverterOptions>(
+    () => ({
+      ...options,
+      indent: Number(options.indent) === 4 ? 4 : 2,
+    }),
+    [options],
+  );
 
   const result = useMemo(() => convertDataFormat(input, normalizedOpts), [input, normalizedOpts]);
   const fromMeta = FORMATS.find((f) => f.value === options.from) ?? FORMATS[0];

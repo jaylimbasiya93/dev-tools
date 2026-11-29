@@ -31,7 +31,7 @@ export default function HtmlFormatterTool({ toolId, slug, initialMode }: ToolCom
   const meta = getToolMeta(slug);
   const { initialInput } = useInitialToolInput(
     slug,
-    meta?.samples[0]?.input ?? '<section class="card">\n  <h1>Velomint</h1>\n  <p>Clean HTML.</p>\n</section>',
+    meta?.samples[0]?.input ?? '<section class="card">\n  <h1>NexaTools</h1>\n  <p>Clean HTML.</p>\n</section>',
   );
   const [input, setInput] = useState(initialInput);
   const [view, setView] = useState<'output' | 'preview'>('output');

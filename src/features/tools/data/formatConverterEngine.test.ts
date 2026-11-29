@@ -15,12 +15,12 @@ const OPTS: FormatConverterOptions = {
 
 describe('formatConverterEngine', () => {
   it('converts JSON to YAML and back', () => {
-    const y = convertDataFormat('{"name":"velomint","ports":[80,443]}', OPTS);
+    const y = convertDataFormat('{"name":"nexatools","ports":[80,443]}', OPTS);
     expect(y.error).toBeUndefined();
-    expect(y.output).toContain('name: velomint');
+    expect(y.output).toContain('name: nexatools');
 
     const j = convertDataFormat(y.output, { ...OPTS, from: 'yaml', to: 'json' });
-    expect(JSON.parse(j.output)).toEqual({ name: 'velomint', ports: [80, 443] });
+    expect(JSON.parse(j.output)).toEqual({ name: 'nexatools', ports: [80, 443] });
   });
 
   it('handles quoted multi-line CSV and nested JSON flattening', () => {
@@ -38,7 +38,7 @@ describe('formatConverterEngine', () => {
     expect(xml.output).toContain('&amp;');
     expect(xml.output).toContain('&lt;Grace&gt;');
 
-    const toml = convertDataFormat('title = "Velomint"\nport = 3000', { ...OPTS, from: 'toml', to: 'json' });
-    expect(JSON.parse(toml.output)).toEqual({ title: 'Velomint', port: 3000 });
+    const toml = convertDataFormat('title = "NexaTools"\nport = 3000', { ...OPTS, from: 'toml', to: 'json' });
+    expect(JSON.parse(toml.output)).toEqual({ title: 'NexaTools', port: 3000 });
   });
 });

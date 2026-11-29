@@ -138,3 +138,7 @@ export const TOOLS: ToolDefinition[] = TOOLS_META.map((meta) => ({
 export function getToolLoader(slug: string): Loader | undefined {
   return LOADER_MAP[slug];
 }
+
+export function getAllToolLoaders(): Record<string, Loader> {
+  return LOADER_MAP;
+}

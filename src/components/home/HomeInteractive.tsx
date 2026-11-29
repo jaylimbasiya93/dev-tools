@@ -4,12 +4,12 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, Sparkles, Search, Star, ShieldCheck, Wifi } from 'lucide-react';
-import type { ToolIndexEntry } from '@/tools/types';
+import type { ToolNavEntry } from '@/tools/types';
 import { detectSmartPaste } from '@/tools/detectors';
 import { setToolHandoff } from '@/lib/share-state';
 import { useToolStore } from '@/stores/toolStore';
 
-export function HomeSmartSearch({ tools }: { tools: ToolIndexEntry[] }) {
+export function HomeSmartSearch({ tools }: { tools: ToolNavEntry[] }) {
   const [value, setValue] = useState('');
   const router = useRouter();
 
@@ -96,7 +96,7 @@ export function HomeSmartSearch({ tools }: { tools: ToolIndexEntry[] }) {
 }
 
 export function HomeLiveMiniPreviews() {
-  const [jsonIn, setJsonIn] = useState('{"service":"velomint","local":true,"ports":[3000,443]}');
+  const [jsonIn, setJsonIn] = useState('{"service":"nexatools","local":true,"ports":[3000,443]}');
   const [b64In, setB64In] = useState('Ship sharper. Build faster.');
   const [jwtIn, setJwtIn] = useState('eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyXzEiLCJyb2xlIjoiYWRtaW4ifQ.sig');
 
@@ -189,16 +189,16 @@ export function HomeLiveMiniPreviews() {
   );
 }
 
-export function HomePersonalSections({ tools }: { tools: ToolIndexEntry[] }) {
+export function HomePersonalSections({ tools }: { tools: ToolNavEntry[] }) {
   const recent = useToolStore((s) => s.recent);
   const favorites = useToolStore((s) => s.favorites);
 
   const recentTools = useMemo(
-    () => recent.slice(0, 4).map((slug) => tools.find((t) => t.slug === slug)).filter(Boolean) as ToolIndexEntry[],
+    () => recent.slice(0, 4).map((slug) => tools.find((t) => t.slug === slug)).filter(Boolean) as ToolNavEntry[],
     [recent, tools],
   );
   const favTools = useMemo(
-    () => favorites.slice(0, 4).map((slug) => tools.find((t) => t.slug === slug)).filter(Boolean) as ToolIndexEntry[],
+    () => favorites.slice(0, 4).map((slug) => tools.find((t) => t.slug === slug)).filter(Boolean) as ToolNavEntry[],
     [favorites, tools],
   );
 
@@ -226,7 +226,7 @@ export function HomePersonalSections({ tools }: { tools: ToolIndexEntry[] }) {
   );
 }
 
-export function ToolSummaryCard({ tool }: { tool: ToolIndexEntry }) {
+export function ToolSummaryCard({ tool }: { tool: ToolNavEntry }) {
   const favorites = useToolStore((s) => s.favorites);
   const toggleFavorite = useToolStore((s) => s.toggleFavorite);
   const isFav = favorites.includes(tool.slug);

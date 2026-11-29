@@ -76,7 +76,7 @@ export function JsTsFormatterTool({ toolId, slug }: ToolComponentProps) {
 
 // 2. HTML ENTITIES & STRING ESCAPE HUB
 export function StringEscapeTool({ toolId, slug }: ToolComponentProps) {
-  const [input, setInput] = useState('<div class="hello">O\'Reilly & "Velomint" $100</div>');
+  const [input, setInput] = useState('<div class="hello">O\'Reilly & "NexaTools" $100</div>');
   const [kind, setKind] = useState<'html' | 'url' | 'json' | 'regex' | 'sql' | 'shell'>('html');
   const [dir, setDir] = useState<'escape' | 'unescape'>('escape');
   const { options, setOptions, resetOptions } = usePersistentOptions(toolId, {});
@@ -136,7 +136,7 @@ export function StringEscapeTool({ toolId, slug }: ToolComponentProps) {
 
 // 3. URL PARSER & QUERY / UTM BUILDER
 export function UrlTool({ toolId, slug }: ToolComponentProps) {
-  const [rawUrl, setRawUrl] = useState('https://velomint.vercel.app/tools/json-formatter?utm_source=github&utm_medium=readme#workspace');
+  const [rawUrl, setRawUrl] = useState('https://nexatools.site/tools/json-formatter?utm_source=github&utm_medium=readme#workspace');
   const [utmSource, setUtmSource] = useState('');
   const [utmMedium, setUtmMedium] = useState('');
   const [utmCampaign, setUtmCampaign] = useState('');
@@ -201,10 +201,10 @@ export function UrlTool({ toolId, slug }: ToolComponentProps) {
 
 // 4. META TAG GENERATOR & OG PREVIEW
 export function MetaTagGeneratorTool({ toolId, slug }: ToolComponentProps) {
-  const [title, setTitle] = useState('Velomint — Developer Tools That Stay Out of Your Way');
+  const [title, setTitle] = useState('NexaTools — Developer Tools That Stay Out of Your Way');
   const [desc, setDesc] = useState('Fast, private, browser-based tools for JSON, JWT, regex, CSS, mobile icons, and AI token math.');
-  const [url, setUrl] = useState('https://velomint.vercel.app/');
-  const [ogImage, setOgImage] = useState('https://velomint.vercel.app/opengraph-image');
+  const [url, setUrl] = useState('https://nexatools.site/');
+  const [ogImage, setOgImage] = useState('https://nexatools.site/opengraph-image');
   const { options, setOptions, resetOptions } = usePersistentOptions(toolId, {});
 
   const html = `<title>${title}</title>

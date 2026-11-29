@@ -38,7 +38,7 @@ export function explainRegexAst(pattern: string, flags: string): RegexExplainTok
     const ast = regexpTree.parse(`/${pattern}/${flags}`);
     regexpTree.traverse(ast, {
       Char({ node }) {
-        const val = node.value;
+        const val = String(node.value ?? '');
         if (node.kind === 'meta') {
           const map: Record<string, string> = {
             '\\d': 'Any digit (0–9)',
@@ -55,13 +55,14 @@ export function explainRegexAst(pattern: string, flags: string): RegexExplainTok
         }
       },
       Assertion({ node }) {
+        const kind = String(node.kind ?? '');
         const map: Record<string, string> = {
           '^': 'Start of string (or line with m flag)',
           '$': 'End of string (or line with m flag)',
           '\\b': 'Word boundary',
           '\\B': 'Non-word boundary',
         };
-        tokens.push({ raw: node.kind, meaning: map[node.kind] ?? `Assertion (${node.kind})` });
+        tokens.push({ raw: kind, meaning: map[kind] ?? `Assertion (${kind})` });
       },
       CharacterClass({ node }) {
         tokens.push({
@@ -81,14 +82,15 @@ export function explainRegexAst(pattern: string, flags: string): RegexExplainTok
       },
       Repetition({ node }) {
         const q = node.quantifier;
+        if (!q) return;
         let desc = 'Repetition';
         if (q.kind === '+') desc = 'One or more times';
         else if (q.kind === '*') desc = 'Zero or more times';
         else if (q.kind === '?') desc = 'Optional (zero or one time)';
         else if (q.kind === 'Range') {
-          desc = q.to === undefined ? `At least ${q.from} times` : q.from === q.to ? `Exactly ${q.from} times` : `Between ${q.from} and ${q.to} times`;
+          desc = q.to === undefined ? `At least ${q.from ?? 0} times` : q.from === q.to ? `Exactly ${q.from ?? 0} times` : `Between ${q.from ?? 0} and ${q.to} times`;
         }
-        tokens.push({ raw: q.kind === 'Range' ? `{${q.from},${q.to ?? ''}}` : q.kind, meaning: `${desc}${q.greedy === false ? ' (lazy)' : ''}` });
+        tokens.push({ raw: q.kind === 'Range' ? `{${q.from ?? 0},${q.to ?? ''}}` : q.kind, meaning: `${desc}${q.greedy === false ? ' (lazy)' : ''}` });
       },
       Disjunction() {
         tokens.push({ raw: '|', meaning: 'OR alternation' });

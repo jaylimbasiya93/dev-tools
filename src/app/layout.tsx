@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { AppShell } from '@/components/layout/AppShell';
-import { TOOLS_META } from '@/tools/registry-meta';
+import { TOOLS_NAV } from '@/tools/registry-meta';
 import { BRAND } from '@/config/brand';
 import { SITE } from '@/config/site';
 import { getSiteUrl } from '@/config/site-url';
@@ -67,7 +67,11 @@ export const metadata: Metadata = {
     description: SITE.defaultDescription,
   },
   icons: {
-    icon: '/favicon.svg',
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/icon', type: 'image/png', sizes: '192x192' },
+    ],
+    apple: [{ url: '/apple-icon', type: 'image/png', sizes: '180x180' }],
   },
 };
 
@@ -75,7 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <body>
-        <AppShell tools={TOOLS_META}>{children}</AppShell>
+        <AppShell tools={TOOLS_NAV}>{children}</AppShell>
       </body>
     </html>
   );

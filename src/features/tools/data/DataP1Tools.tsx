@@ -55,8 +55,8 @@ export function computeJsonPatch(a: unknown, b: unknown, basePath = '', ignorePa
 }
 
 export function JsonDiffTool({ toolId, slug }: ToolComponentProps) {
-  const [left, setLeft] = useState('{\n  "name": "velomint",\n  "version": 1,\n  "features": ["json", "jwt"],\n  "updatedAt": "2026-01-01"\n}');
-  const [right, setRight] = useState('{\n  "version": 2,\n  "name": "velomint",\n  "features": ["json", "jwt", "ai"],\n  "updatedAt": "2026-11-28"\n}');
+  const [left, setLeft] = useState('{\n  "name": "nexatools",\n  "version": 1,\n  "features": ["json", "jwt"],\n  "updatedAt": "2026-01-01"\n}');
+  const [right, setRight] = useState('{\n  "version": 2,\n  "name": "nexatools",\n  "features": ["json", "jwt", "ai"],\n  "updatedAt": "2026-11-29"\n}');
   const [ignorePaths, setIgnorePaths] = useState('/updatedAt');
   const { options, setOptions, resetOptions } = usePersistentOptions(toolId, {});
 
@@ -109,7 +109,7 @@ export function YamlTool({ toolId, slug }: ToolComponentProps) {
   const meta = getToolMeta(slug);
   const { initialInput } = useInitialToolInput(
     slug,
-    meta?.samples[0]?.input ?? 'apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: velomint-config\ndata:\n  LOG_LEVEL: info\n  PORT: "3000"',
+    meta?.samples[0]?.input ?? 'apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: nexatools-config\ndata:\n  LOG_LEVEL: info\n  PORT: "3000"',
   );
   const [input, setInput] = useState(initialInput);
   const [mode, setMode] = useState<'format' | 'to-json' | 'to-env'>('format');

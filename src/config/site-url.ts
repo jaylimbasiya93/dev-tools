@@ -1,8 +1,8 @@
 /**
  * Canonical site URL used for metadata, canonical links, sitemap, robots, and JSON-LD.
- * Uses NEXT_PUBLIC_SITE_URL so moving to a custom domain requires zero code changes.
+ * Uses NEXT_PUBLIC_SITE_URL so moving or staging environments require zero code changes.
  */
-export const DEFAULT_SITE_URL = 'https://velomint.vercel.app';
+export const DEFAULT_SITE_URL = 'https://nexatools.site';
 
 export function getSiteUrl(): string {
   const raw =

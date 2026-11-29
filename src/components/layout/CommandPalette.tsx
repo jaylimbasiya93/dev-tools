@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, Sparkles, SunMoon, Download, Trash2, ArrowRight, X } from 'lucide-react';
-import type { ToolIndexEntry } from '@/tools/types';
+import type { ToolNavEntry } from '@/tools/types';
 import { detectSmartPaste } from '@/tools/detectors';
 import { useToolStore } from '@/stores/toolStore';
 import { useSettingsStore } from '@/stores/settingsStore';
@@ -16,7 +16,7 @@ import { cn } from '@/lib/utils';
 interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
-  tools: ToolIndexEntry[];
+  tools: ToolNavEntry[];
 }
 
 export function CommandPalette({ open, onClose, tools }: CommandPaletteProps) {
@@ -69,7 +69,7 @@ export function CommandPalette({ open, onClose, tools }: CommandPaletteProps) {
         icon: Download,
         run: () => {
           const s = useSettingsStore.getState();
-          downloadText(JSON.stringify(s, null, 2), 'velomint-settings.json', 'application/json');
+          downloadText(JSON.stringify(s, null, 2), 'nexatools-settings.json', 'application/json');
         },
       },
       {

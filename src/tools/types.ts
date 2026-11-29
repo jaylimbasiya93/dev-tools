@@ -45,7 +45,7 @@ export interface ToolSeoExample {
 }
 
 export interface ToolSeo {
-  /** Title before " | Velomint" (recommended <= 48 chars so total <= 60) */
+  /** Title before " | NexaTools" (recommended <= 48 chars so total <= 60) */
   title: string;
   /** Meta description (<= 155 chars) */
   description: string;
@@ -125,3 +125,18 @@ export interface ToolComponentProps {
 
 /** Serializable lightweight metadata passed to client navigation, search, and static pages */
 export type ToolIndexEntry = Omit<ToolDefinition, 'component' | 'worker' | 'options' | 'detect'>;
+
+/** Ultra-compact navigation summary (omits long SEO guides and code samples from shared layouts) */
+export type ToolNavEntry = Pick<
+  ToolIndexEntry,
+  | 'id'
+  | 'slug'
+  | 'name'
+  | 'shortDescription'
+  | 'category'
+  | 'platforms'
+  | 'keywords'
+  | 'uses_network'
+  | 'popular'
+  | 'isNew'
+>;

@@ -91,13 +91,11 @@ function JsonTreeNode({
   depth: number;
   maxExpandDepth: number;
 }) {
-  const [open, setOpen] = useState(depth < maxExpandDepth);
+  const [overrideOpen, setOverrideOpen] = useState<{ max: number; value: boolean } | null>(null);
   const isObj = value !== null && typeof value === 'object';
   const isArr = Array.isArray(value);
-
-  useEffect(() => {
-    setOpen(depth < maxExpandDepth);
-  }, [maxExpandDepth, depth]);
+  const open = overrideOpen?.max === maxExpandDepth ? overrideOpen.value : depth < maxExpandDepth;
+  const setOpen = (next: boolean) => setOverrideOpen({ max: maxExpandDepth, value: next });
 
   if (!isObj) {
     const typeColor =
@@ -144,7 +142,7 @@ function JsonTreeNode({
       <div className="flex items-center justify-between gap-2 py-0.5 px-1 hover:bg-[var(--surface-2)]/60 rounded group">
         <button
           type="button"
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => setOpen(!open)}
           className="flex items-center gap-1 text-left cursor-pointer"
         >
           {open ? <ChevronDown className="w-3.5 h-3.5 text-muted" /> : <ChevronRight className="w-3.5 h-3.5 text-muted" />}
@@ -196,7 +194,7 @@ export default function JsonFormatterTool({ toolId, slug, initialMode }: ToolCom
   const meta = getToolMeta(slug);
   const { initialInput } = useInitialToolInput(
     slug,
-    meta?.samples[0]?.input ?? '{\n  "service": "velomint",\n  "ok": true\n}',
+    meta?.samples[0]?.input ?? '{\n  "service": "nexatools",\n  "ok": true\n}',
   );
   const [input, setInput] = useState(initialInput);
   const [autoRun, setAutoRun] = useState(true);

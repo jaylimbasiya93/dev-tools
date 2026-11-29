@@ -30,7 +30,7 @@ export function decodeSharedState(hash: string): SharedToolState | null {
   }
 }
 
-const HANDOFF_KEY = 'velomint:handoff';
+const HANDOFF_KEY = 'nexatools:handoff';
 
 export function setToolHandoff(targetSlug: string, content: string): void {
   try {

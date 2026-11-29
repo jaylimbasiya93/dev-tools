@@ -2,7 +2,7 @@ import yaml from 'yaml';
 import * as TOML from 'smol-toml';
 import { XMLBuilder, XMLParser } from 'fast-xml-parser';
 import Papa from 'papaparse';
-import plist from 'plist';
+import * as plist from 'plist';
 
 export type DataFormat = 'json' | 'yaml' | 'toml' | 'xml' | 'csv' | 'tsv' | 'env' | 'plist';
 

@@ -28,8 +28,8 @@ interface SavedRequest {
   body: string;
 }
 
-const COLLECTION_KEY = 'velomint:api-collection';
-const ENV_KEY = 'velomint:api-env';
+const COLLECTION_KEY = 'nexatools:api-collection';
+const ENV_KEY = 'nexatools:api-env';
 
 function interpolateEnv(str: string, vars: Record<string, string>): string {
   return str.replace(/\{\{(\w+)\}\}/g, (m, k: string) => (k in vars ? vars[k] : m));
@@ -52,7 +52,7 @@ export default function ApiPlaygroundTool({ toolId, slug }: ToolComponentProps) 
     { id: 'h1', key: 'Accept', value: 'application/json', enabled: true },
   ]);
   const [bodyMode, setBodyMode] = useState<'none' | 'json' | 'form' | 'raw'>('json');
-  const [bodyText, setBodyText] = useState('{\n  "title": "velomint",\n  "completed": true\n}');
+  const [bodyText, setBodyText] = useState('{\n  "title": "nexatools",\n  "completed": true\n}');
   const [authType, setAuthType] = useState<'none' | 'bearer' | 'basic' | 'apikey'>('none');
   const [authToken, setAuthToken] = useState('');
   const [authKeyName, setAuthKeyName] = useState('X-API-Key');

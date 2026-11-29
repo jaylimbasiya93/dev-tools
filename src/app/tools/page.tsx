@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { TOOLS_META } from '@/tools/registry-meta';
+import { TOOLS_META, TOOLS_NAV } from '@/tools/registry-meta';
 import { ToolsDirectory } from '@/components/tools/ToolsDirectory';
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export default async function ToolsPage({
         </p>
       </header>
       <ToolsDirectory
-        tools={TOOLS_META}
+        tools={TOOLS_NAV}
         initialQuery={sp.q ?? ''}
         initialFav={sp.fav === '1'}
       />

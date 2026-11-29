@@ -1,4 +1,4 @@
-import type { CategoryId, PlatformId, ToolIndexEntry } from './types';
+import type { CategoryId, PlatformId, ToolIndexEntry, ToolNavEntry } from './types';
 import { P0_DATA_TOOLS } from './catalog/p0-data';
 import { P0_WEB_TOOLS } from './catalog/p0-web';
 import { P0_API_SECURITY_TOOLS } from './catalog/p0-api-security';
@@ -12,6 +12,19 @@ export const TOOLS_META: ToolIndexEntry[] = [
   ...P0_DESIGN_AI_TEXT_TOOLS,
   ...LEGACY_COMPAT_TOOLS,
 ];
+
+export const TOOLS_NAV: ToolNavEntry[] = TOOLS_META.map((t) => ({
+  id: t.id,
+  slug: t.slug,
+  name: t.name,
+  shortDescription: t.shortDescription,
+  category: t.category,
+  platforms: t.platforms,
+  keywords: t.keywords,
+  uses_network: t.uses_network,
+  popular: t.popular,
+  isNew: t.isNew,
+}));
 
 export const TOOL_META_MAP: Record<string, ToolIndexEntry> = Object.fromEntries(
   TOOLS_META.map((t) => [t.slug, t]),

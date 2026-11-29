@@ -32,7 +32,7 @@ export const LEGACY_COMPAT_TOOLS: ToolIndexEntry[] = [
         'Fragment or full styled HTML5 document export',
         'Word count and reading time stats',
       ],
-      example: { input: '## Hello\n\n**Velomint**', output: '<h2>Hello</h2>\n<p><strong>Velomint</strong></p>', explanation: 'Renders clean semantic HTML tags.' },
+      example: { input: '## Hello\n\n**NexaTools**', output: '<h2>Hello</h2>\n<p><strong>NexaTools</strong></p>', explanation: 'Renders clean semantic HTML tags.' },
       faq: [
         { q: 'Is generated HTML sanitized?', a: 'Yes, DOMPurify removes unsafe scripts and event handlers.' },
         { q: 'Does it support Markdown tables?', a: 'Yes, GFM pipe tables are converted to HTML <table> elements.' },
@@ -40,7 +40,7 @@ export const LEGACY_COMPAT_TOOLS: ToolIndexEntry[] = [
         { q: 'Is my content uploaded?', a: 'No, runs locally in your browser.' },
       ],
     }),
-    samples: [{ id: 'md', label: 'Sample Markdown', input: '# Heading\n\nA **bold** paragraph with [a link](https://velomint.vercel.app).' }],
+    samples: [{ id: 'md', label: 'Sample Markdown', input: '# Heading\n\nA **bold** paragraph with [a link](https://nexatools.site).' }],
     related: ['markdown-editor', 'html-to-markdown', 'html-formatter'],
   },
   {
@@ -77,7 +77,7 @@ export const LEGACY_COMPAT_TOOLS: ToolIndexEntry[] = [
         { q: 'Is my HTML uploaded?', a: 'No, everything runs locally.' },
       ],
     }),
-    samples: [{ id: 'html', label: 'Rich HTML', input: '<h2>Docs</h2><p>Read the <strong>guide</strong> or visit <a href="https://velomint.vercel.app">Velomint</a>.</p><ul><li>Fast</li><li>Private</li></ul>' }],
+    samples: [{ id: 'html', label: 'Rich HTML', input: '<h2>Docs</h2><p>Read the <strong>guide</strong> or visit <a href="https://nexatools.site">NexaTools</a>.</p><ul><li>Fast</li><li>Private</li></ul>' }],
     related: ['markdown-editor', 'markdown-to-html', 'html-formatter'],
   },
   {
@@ -105,7 +105,7 @@ export const LEGACY_COMPAT_TOOLS: ToolIndexEntry[] = [
         { q: 'Are SVGs uploaded?', a: 'No, everything runs locally.' },
       ],
     }),
-    samples: [{ id: 'vm', label: 'Velomint Mark', input: '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0B1221"/><path d="M10 30L20 10L30 30" stroke="#2EE6A6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 24H26" stroke="#7C5CFF" stroke-width="2.5" stroke-linecap="round"/></svg>' }],
+    samples: [{ id: 'nx', label: 'NexaTools Mark', input: '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0B1221"/><path d="M9 23V9L23 23V9" stroke="#2EE6A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 23L23 9" stroke="#7C5CFF" stroke-width="2" stroke-linecap="round"/></svg>' }],
     related: ['svg-optimizer', 'svg-to-jsx', 'image-compressor'],
   },
   {
@@ -297,7 +297,7 @@ export const LEGACY_COMPAT_TOOLS: ToolIndexEntry[] = [
         { q: 'Does it validate spec structure?', a: 'Yes, missing info or invalid syntax is reported in the Problems panel.' },
       ],
     }),
-    samples: [{ id: 'petstore', label: 'Minimal OpenAPI 3', input: '{\n  "openapi": "3.0.3",\n  "info": { "title": "Velomint Demo API", "version": "1.0.0" },\n  "servers": [{ "url": "https://api.example.com" }],\n  "paths": {\n    "/v1/items": {\n      "get": { "summary": "List items", "tags": ["Items"], "responses": { "200": { "description": "OK" } } },\n      "post": { "summary": "Create item", "tags": ["Items"], "responses": { "201": { "description": "Created" } } }\n    }\n  }\n}' }],
+    samples: [{ id: 'petstore', label: 'Minimal OpenAPI 3', input: '{\n  "openapi": "3.0.3",\n  "info": { "title": "NexaTools Demo API", "version": "1.0.0" },\n  "servers": [{ "url": "https://api.example.com" }],\n  "paths": {\n    "/v1/items": {\n      "get": { "summary": "List items", "tags": ["Items"], "responses": { "200": { "description": "OK" } } },\n      "post": { "summary": "Create item", "tags": ["Items"], "responses": { "201": { "description": "Created" } } }\n    }\n  }\n}' }],
     related: ['api-playground', 'curl-to-code', 'yaml-to-json'],
   },
   {
@@ -325,7 +325,7 @@ export const LEGACY_COMPAT_TOOLS: ToolIndexEntry[] = [
         { q: 'Are my secrets uploaded?', a: 'No, all parsing and exports run in your browser.' },
       ],
     }),
-    samples: [{ id: 'env', label: 'Sample .env', input: '# App\nNODE_ENV=production\nPORT=3000\nNEXT_PUBLIC_SITE_URL=https://velomint.vercel.app\nAPI_SECRET="replace-me"', secondaryInput: 'NODE_ENV=staging\nPORT=3000\nDEBUG=true' }],
+    samples: [{ id: 'env', label: 'Sample .env', input: '# App\nNODE_ENV=production\nPORT=3000\nNEXT_PUBLIC_SITE_URL=https://nexatools.site\nAPI_SECRET="replace-me"', secondaryInput: 'NODE_ENV=staging\nPORT=3000\nDEBUG=true' }],
     related: ['diff-checker', 'json-to-yaml', 'password-generator'],
   },
   {

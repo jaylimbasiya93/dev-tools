@@ -94,7 +94,7 @@ export const P0_API_SECURITY_TOOLS: ToolIndexEntry[] = [
       faq: [
         { q: 'Why do some third-party APIs fail with a CORS error?', a: 'Browsers block cross-origin requests unless the target server sends Access-Control-Allow-Origin headers. Enable CORS on your dev server or export as cURL to run from your terminal.' },
         { q: 'Where are my collections and environment variables stored?', a: 'All collections, tabs, and variables are stored strictly in your browser localStorage.' },
-        { q: 'Does Velomint log my API requests or tokens?', a: 'No. Requests go straight from your browser to the URL you enter.' },
+        { q: 'Does NexaTools log my API requests or tokens?', a: 'No. Requests go straight from your browser to the URL you enter.' },
         { q: 'Can I paste a cURL command to populate the request?', a: 'Yes. Click Import cURL to parse headers, method, and body automatically.' },
       ],
     }),
@@ -319,7 +319,7 @@ export const P0_API_SECURITY_TOOLS: ToolIndexEntry[] = [
         'History disabled by default for sensitive inputs',
       ],
       example: {
-        input: 'hello velomint (SHA-256)',
+        input: 'hello nexatools (SHA-256)',
         output: '0f9b... (64 hex chars)',
         explanation: 'Produces a deterministic 256-bit digest locally in browser memory.',
       },
@@ -330,7 +330,7 @@ export const P0_API_SECURITY_TOOLS: ToolIndexEntry[] = [
         { q: 'Does it support HMAC?', a: 'Yes, enable HMAC mode and supply a secret key.' },
       ],
     }),
-    samples: [{ id: 'text', label: 'Sample Text', input: 'Velomint runs locally in your browser.' }],
+    samples: [{ id: 'text', label: 'Sample Text', input: 'NexaTools runs locally in your browser.' }],
     related: ['password-generator', 'jwt-decoder', 'base64-encode-decode', 'uuid-generator'],
   },
   {
