@@ -22,6 +22,7 @@ import type { PlatformId, ToolNavEntry } from '@/tools/types';
 import { CATEGORIES, PLATFORMS } from '@/tools/categories';
 import { CategoryIcon } from '@/components/ui/CategoryIcon';
 import { ToastContainer } from '@/components/ui/ToastContainer';
+import { SidebarAdSlot } from '@/components/ads/SidebarAdSlot';
 
 const CommandPalette = dynamic(
   () => import('./CommandPalette').then((m) => m.CommandPalette),
@@ -371,6 +372,16 @@ export function AppShell({ children, tools }: AppShellProps) {
             className="hidden md:block w-60 shrink-0 border-r border-[var(--border-subtle)] bg-[var(--surface-0)] overflow-y-auto max-h-[calc(100vh-3.5rem)] sticky top-14"
           >
             {sidebarContent}
+            <div className="pb-4 space-y-2 border-t border-[var(--border-subtle)] pt-2">
+              <SidebarAdSlot
+                id="sidebar-ad-1"
+                src="//juvenilechoice.com/bvX.VhsWdwGUlD0pYgWpcu/Xeomx9WuCZ/UIl/kQPYTgc/2/OpDhcx2/Ntj/URtoNKzCYM4HNzzOYg2/OyQR"
+              />
+              <SidebarAdSlot
+                id="sidebar-ad-2"
+                src="//juvenilechoice.com/bXX.VZsAdfGlly0VYzWacw/NeCmx9/umZiUClCk_P-T/cE2iODD-cM2MO/DsE/tANnzeYU4UN/zxY/4VNzQX"
+              />
+            </div>
           </aside>
         )}
 
